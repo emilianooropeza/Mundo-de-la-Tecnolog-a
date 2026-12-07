@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mundo Tecnológico: conoce la inteligencia artificial, las computadoras, Internet y las innovaciones que transforman nuestro mundo.">
+  <title>Mundo Tecnológico | Explora el futuro</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --panel: #101e33;
+      --panel2: #142641;
+      --text: #eef5ff;
+      --muted: #a9bad1;
+      --blue: #42a5ff;
+      --cyan: #54e1df;
+      --line: rgba(177, 204, 239, .16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(8,17,31,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .5px; font-size: 1.15rem; }
+    .brand span { color: var(--cyan); }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a { color: var(--muted); font-size: .92rem; }
+    nav a:hover { color: var(--cyan); }
+    .hero {
+      padding: 92px 0 80px;
+      background: radial-gradient(ellipse at 80% 25%, rgba(45,130,220,.28), transparent 38%),
+                  radial-gradient(ellipse at 20% 70%, rgba(48,218,208,.13), transparent 34%),
+                  linear-gradient(135deg, #0a172a, #101d35 55%, #0b1426);
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: bold; }
+    h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.04; margin: 16px 0; max-width: 760px; }
+    h1 span { color: var(--cyan); }
+    .hero p { color: var(--muted); max-width: 650px; font-size: 1.12rem; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-block; border-radius: 9px; padding: 12px 18px; font-weight: bold; border: 1px solid var(--line); }
+    .btn.primary { color: #061322; background: linear-gradient(90deg, var(--cyan), var(--blue)); border: 0; }
+    .btn:hover { transform: translateY(-2px); }
+    section { padding: 72px 0; scroll-margin-top: 76px; }
+    .section-head { max-width: 700px; margin-bottom: 28px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0; }
+    .section-head p, .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: linear-gradient(160deg, var(--panel2), var(--panel));
+      border: 1px solid var(--line); border-radius: 16px; padding: 23px;
+      min-height: 220px; transition: .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(84,225,223,.55); }
+    .icon { font-size: 2rem; }
+    .card h3 { margin: 12px 0 7px; }
+    .card p { color: var(--muted); margin: 0 0 14px; }
+    .tag { color: var(--cyan); font-size: .78rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+    .feature {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 30px;
+    }
+    .feature-visual {
+      min-height: 250px; border-radius: 14px; display: grid; place-items: center;
+      font-size: 5rem; background: radial-gradient(circle at 50% 40%, #285a91, #14243e 65%, #0d192b);
+    }
+    .feature ul { padding-left: 20px; color: var(--muted); }
+    .feature li { margin: 8px 0; }
+    .innovation { background: linear-gradient(180deg, transparent, rgba(27,77,125,.18)); }
+    .contact-box {
+      display: grid; grid-template-columns: .9fr 1.1fr; gap: 30px;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 28px;
+    }
+    label { display: block; margin: 12px 0 6px; font-weight: bold; font-size: .9rem; }
+    input, textarea {
+      width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--line);
+      background: #091527; color: var(--text); font: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    button { cursor: pointer; font: inherit; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .9rem; }
+    .notice { margin-top: 12px; color: var(--cyan); min-height: 24px; }
+    .build-grid { grid-template-columns: repeat(2, 1fr); }
+    .build-grid .card { min-height: 0; }
+    .build-grid ul, .build-guide ul { padding-left: 20px; color: var(--muted); }
+    .build-grid li, .build-guide li { margin: 7px 0; }
+    .build-grid strong { color: var(--text); }
+    .steps-grid { grid-template-columns: repeat(3, 1fr); }
+    .steps-grid .card { min-height: 175px; }
+    .safety-note { margin-top: 22px; padding: 18px 20px; border: 1px solid rgba(84,225,223,.35); border-radius: 12px; background: rgba(84,225,223,.07); color: var(--muted); }
+    .safety-note strong { color: var(--cyan); }
+
+    .component-grid { grid-template-columns: repeat(2, 1fr); }
+    .component-grid .card { min-height: 0; }
+    .component-grid ul { padding-left: 20px; color: var(--muted); }
+    .component-grid li { margin: 7px 0; }
+    .component-grid strong { color: var(--text); }
+    .guide-table { width: 100%; border-collapse: collapse; margin-top: 18px; overflow: hidden; border-radius: 12px; }
+    .guide-table th, .guide-table td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .guide-table th { color: var(--cyan); background: rgba(84,225,223,.07); }
+    .guide-table td { color: var(--muted); background: rgba(16,30,51,.55); }
+    .guide-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .guide-table { min-width: 620px; }
+    .component-note { margin-top: 20px; padding: 18px 20px; border: 1px solid rgba(66,165,255,.35); border-radius: 12px; background: rgba(66,165,255,.07); color: var(--muted); }
+    .component-note strong { color: var(--cyan); }
+    @media (max-width: 760px) {
+      .nav { padding: 14px 0; align-items: flex-start; flex-direction: column; }
+      nav { gap: 12px; }
+      .grid, .build-grid, .steps-grid, .component-grid { grid-template-columns: 1fr; }
+      .feature, .contact-box { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio">MUNDO <span>TECNOLÓGICO</span></a>
+      <nav aria-label="Menú principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#temas">Temas</a>
+        <a href="#ia">Inteligencia artificial</a>
+        <a href="#armar-pc">Armar una PC</a>
+        <a href="#componentes">Componentes</a>
+        <a href="#innovaciones">Innovaciones</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="eyebrow">Conocimiento · Innovación · Futuro</div>
+        <h1>Explora el mundo de la <span>tecnología.</span></h1>
+        <p>La tecnología transforma la manera en que aprendemos, trabajamos y nos comunicamos. Descubre conceptos, herramientas y avances que están cambiando nuestra vida.</p>
+        <div class="actions">
+          <a class="btn primary" href="#temas">Explorar temas</a>
+          <a class="btn" href="#ia">Conocer la IA</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="temas">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Aprende algo nuevo</div>
+          <h2>La tecnología tiene muchas áreas</h2>
+          <p>Conoce algunos de los campos que hacen posible el mundo digital actual.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="icon">🤖</div><div class="tag">Tema 01</div>
+            <h3>Inteligencia artificial</h3>
+            <p>Sistemas capaces de realizar tareas que normalmente requieren habilidades humanas, como reconocer patrones o comprender lenguaje.</p>
+            <a class="btn" href="#ia">Leer más →</a>
+          </article>
+          <article class="card">
+            <div class="icon">💻</div><div class="tag">Tema 02</div>
+            <h3>Computadoras</h3>
+            <p>Dispositivos electrónicos que reciben datos, los procesan y producen información mediante programas.</p>
+            <a class="btn" href="#computadoras">Leer más →</a>
+          </article>
+          <article class="card">
+            <div class="icon">🌐</div><div class="tag">Tema 03</div>
+            <h3>Internet</h3>
+            <p>Una red mundial que conecta dispositivos y permite intercambiar información y utilizar servicios digitales.</p>
+            <a class="btn" href="#internet">Leer más →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ia">
+      <div class="wrap feature">
+        <div>
+          <div class="eyebrow">Tecnología en desarrollo</div>
+          <h2>Inteligencia artificial</h2>
+          <p class="muted">La inteligencia artificial (IA) es un campo de la informática que desarrolla sistemas capaces de analizar información y generar resultados, como predicciones, recomendaciones o textos.</p>
+          <ul>
+            <li>Puede ayudar a organizar y analizar grandes cantidades de datos.</li>
+            <li>Se utiliza en educación, medicina, transporte y comunicación.</li>
+            <li>Es importante revisar sus resultados y proteger los datos personales.</li>
+          </ul>
+        </div>
+        <div class="feature-visual" aria-label="Ilustración de inteligencia artificial">🧠</div>
+      </div>
+    </section>
+
+    <section id="computadoras">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Herramientas digitales</div>
+          <h2>¿Cómo funciona una computadora?</h2>
+          <p>Una computadora combina componentes físicos y programas para realizar distintas tareas.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="icon">⚙️</div><h3>Procesador (CPU)</h3><p>Ejecuta instrucciones y coordina gran parte de las operaciones del equipo.</p></article>
+          <article class="card"><div class="icon">🧩</div><h3>Memoria RAM</h3><p>Almacena temporalmente los datos y programas que se están utilizando.</p></article>
+          <article class="card"><div class="icon">💾</div><h3>Almacenamiento</h3><p>Conserva archivos, aplicaciones y el sistema operativo incluso cuando el equipo se apaga.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="armar-pc">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Guía práctica de hardware</div>
+          <h2>Cómo crear una PC desde cero</h2>
+          <p>No todas las computadoras necesitan los mismos componentes. Elige el tipo de equipo que quieres conocer y descubre qué piezas conviene considerar, cómo revisar su compatibilidad y cuáles son las etapas generales del armado.</p>
+        </div>
+        <div class="grid build-grid">
+          <article class="card">
+            <div class="icon">🎮</div><div class="tag">Perfil 01</div>
+            <h3>PC Gamer</h3>
+            <p>Diseñada para videojuegos. Da prioridad al rendimiento gráfico, una buena refrigeración y una fuente de alimentación confiable.</p>
+            <ul>
+              <li><strong>Procesador:</strong> gama media o alta, según los juegos y la tarjeta gráfica.</li>
+              <li><strong>Gráficos:</strong> tarjeta gráfica dedicada, elegida según resolución y juegos.</li>
+              <li><strong>Memoria:</strong> 16 GB de RAM como punto de partida; 32 GB pueden ser útiles en juegos exigentes y multitarea.</li>
+              <li><strong>Almacenamiento:</strong> SSD para iniciar rápido el sistema y cargar juegos.</li>
+              <li><strong>Otros:</strong> tarjeta madre compatible, gabinete ventilado y fuente con capacidad adecuada.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">🧑‍💼</div><div class="tag">Perfil 02</div>
+            <h3>PC para trabajar</h3>
+            <p>Ideal para documentos, videollamadas, hojas de cálculo, navegación y varias aplicaciones abiertas al mismo tiempo.</p>
+            <ul>
+              <li><strong>Procesador:</strong> moderno de gama básica o media para tareas de oficina.</li>
+              <li><strong>Gráficos:</strong> integrados suelen ser suficientes; dedicada solo para trabajo gráfico especializado.</li>
+              <li><strong>Memoria:</strong> 16 GB recomendables para trabajar con varias aplicaciones.</li>
+              <li><strong>Almacenamiento:</strong> SSD, con capacidad según los archivos del trabajo.</li>
+              <li><strong>Otros:</strong> monitor cómodo, periféricos y respaldo de archivos.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">📚</div><div class="tag">Perfil 03</div>
+            <h3>PC para estudiar</h3>
+            <p>Una opción equilibrada para clases en línea, investigaciones, tareas, presentaciones y plataformas educativas.</p>
+            <ul>
+              <li><strong>Procesador:</strong> de entrada o gama media actual.</li>
+              <li><strong>Gráficos:</strong> integrados suelen bastar para actividades escolares.</li>
+              <li><strong>Memoria:</strong> 8 GB como mínimo práctico; 16 GB ofrecen más margen.</li>
+              <li><strong>Almacenamiento:</strong> SSD para que el equipo responda con agilidad.</li>
+              <li><strong>Otros:</strong> cámara, micrófono, audífonos y conexión estable si hay clases virtuales.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">🖥️</div><div class="tag">Perfil 04</div>
+            <h3>PC de uso general</h3>
+            <p>Para navegar por Internet, ver videos, organizar fotografías, hacer trámites y realizar actividades cotidianas.</p>
+            <ul>
+              <li><strong>Procesador:</strong> de entrada o gama media con gráficos integrados.</li>
+              <li><strong>Memoria:</strong> 8 GB para uso básico; 16 GB si se desea mayor fluidez.</li>
+              <li><strong>Almacenamiento:</strong> SSD con espacio suficiente para programas y archivos.</li>
+              <li><strong>Tarjeta gráfica:</strong> normalmente no hace falta una dedicada.</li>
+              <li><strong>Otros:</strong> elegir gabinete y monitor según el espacio disponible.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="feature build-guide" style="margin-top:24px">
+          <div>
+            <div class="eyebrow">Antes de comprar</div>
+            <h2>Comprueba la compatibilidad</h2>
+            <p class="muted">Las piezas deben funcionar juntas. Revisa especialmente estos puntos antes de elegir componentes:</p>
+            <ul>
+              <li>El procesador debe ser compatible con el zócalo y el chipset de la tarjeta madre.</li>
+              <li>La memoria RAM debe coincidir con el tipo y la capacidad admitidos por la tarjeta madre.</li>
+              <li>El gabinete debe tener espacio para la tarjeta madre, la tarjeta gráfica y el sistema de refrigeración.</li>
+              <li>La fuente debe ofrecer potencia suficiente y conectores adecuados para todos los componentes.</li>
+              <li>Comprueba que el disipador y los ventiladores quepan y sean adecuados para el equipo.</li>
+            </ul>
+          </div>
+          <div class="feature-visual" aria-label="Componentes de una computadora">🧩</div>
+        </div>
+
+        <div class="section-head" style="margin-top:42px">
+          <div class="eyebrow">Proceso general</div>
+          <h2>Etapas para armar una computadora</h2>
+          <p>El orden exacto puede variar según el gabinete y los componentes. Consulta siempre los manuales de cada fabricante.</p>
+        </div>
+        <div class="grid steps-grid">
+          <article class="card"><div class="tag">Paso 01</div><h3>Planear y preparar</h3><p>Define para qué usarás la PC, establece un presupuesto y verifica la compatibilidad. Trabaja en una mesa limpia, seca y bien iluminada.</p></article>
+          <article class="card"><div class="tag">Paso 02</div><h3>Preparar la tarjeta madre</h3><p>Con ayuda del manual, identifica el zócalo del procesador, las ranuras de RAM y las conexiones de almacenamiento. Manipula las piezas por sus bordes.</p></article>
+          <article class="card"><div class="tag">Paso 03</div><h3>Instalar en el gabinete</h3><p>Coloca la tarjeta madre y los componentes siguiendo las instrucciones específicas del gabinete y de cada fabricante. Nunca fuerces un conector.</p></article>
+          <article class="card"><div class="tag">Paso 04</div><h3>Conectar y revisar</h3><p>Comprueba las conexiones de alimentación, ventiladores, almacenamiento y panel frontal con los diagramas del manual antes de cerrar el gabinete.</p></article>
+          <article class="card"><div class="tag">Paso 05</div><h3>Primer encendido</h3><p>Verifica que el equipo encienda y que el firmware reconozca los componentes. Si aparece un aviso o no inicia, apaga y revisa el manual antes de continuar.</p></article>
+          <article class="card"><div class="tag">Paso 06</div><h3>Instalar el sistema</h3><p>Instala un sistema operativo compatible, sus controladores y actualizaciones. Después comprueba temperaturas y funcionamiento general.</p></article>
+        </div>
+        <div class="safety-note">
+          <strong>Seguridad:</strong> apaga y desconecta el equipo de la corriente antes de manipular componentes. Evita trabajar sobre alfombras, descarga la electricidad estática tocando una superficie metálica sin pintar y sigue las indicaciones del fabricante. Nunca abras la fuente de alimentación. Si no estás seguro de un paso, pide ayuda a una persona con experiencia.
+        </div>
+      </div>
+    </section>
+
+
+    <section id="componentes" class="innovation">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Guía de compra y actualización</div>
+          <h2>Conoce los componentes de una PC</h2>
+          <p>Aprende qué hace cada pieza, qué características comparar y cómo elegir componentes de acuerdo con el uso que le darás a tu computadora. Los nombres comerciales cambian con el tiempo: revisa siempre el modelo exacto y sus especificaciones antes de comprar.</p>
+        </div>
+
+        <div class="grid component-grid">
+          <article class="card">
+            <div class="icon">🧠</div><div class="tag">Componente 01</div>
+            <h3>Procesador (CPU)</h3>
+            <p>Es uno de los componentes principales: ejecuta instrucciones y participa en la velocidad con la que se realizan las tareas.</p>
+            <ul>
+              <li><strong>Intel:</strong> existen familias Core y Core Ultra, con distintos niveles y generaciones.</li>
+              <li><strong>AMD:</strong> la familia Ryzen incluye modelos Ryzen 3, 5, 7 y 9, además de distintas generaciones.</li>
+              <li><strong>Uso básico:</strong> un modelo actual de entrada puede servir para navegación, documentos y tareas escolares.</li>
+              <li><strong>Multitarea y trabajo:</strong> una gama media suele ofrecer más margen para varias aplicaciones.</li>
+              <li><strong>Edición y juegos:</strong> compara rendimiento real, cantidad de núcleos, consumo y el equilibrio con la tarjeta gráfica.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">🎮</div><div class="tag">Componente 02</div>
+            <h3>Tarjeta gráfica (GPU)</h3>
+            <p>Procesa gráficos e imágenes. Puede estar integrada en el procesador o ser una tarjeta dedicada.</p>
+            <ul>
+              <li><strong>Gráficos integrados:</strong> suelen bastar para ofimática, clases, navegación y reproducción de video.</li>
+              <li><strong>Tarjeta dedicada:</strong> puede ser conveniente para videojuegos, edición de video, diseño 3D y ciertas tareas profesionales.</li>
+              <li><strong>Al elegir:</strong> revisa memoria de video, rendimiento en las aplicaciones que usarás, consumo y dimensiones.</li>
+              <li><strong>Compatibilidad:</strong> comprueba espacio en el gabinete y conectores y capacidad de la fuente.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">🧩</div><div class="tag">Componente 03</div>
+            <h3>Memoria RAM</h3>
+            <p>Guarda temporalmente los datos de los programas que están abiertos. Más memoria ayuda cuando se realizan varias tareas a la vez.</p>
+            <ul>
+              <li><strong>8 GB:</strong> pueden cubrir tareas sencillas, aunque ofrecen menos margen para multitarea.</li>
+              <li><strong>16 GB:</strong> una capacidad equilibrada para muchos equipos de estudio, oficina y uso general.</li>
+              <li><strong>32 GB o más:</strong> puede convenir para proyectos exigentes, edición, máquinas virtuales o multitarea intensa.</li>
+              <li><strong>Importante:</strong> confirma si la tarjeta madre utiliza DDR4 o DDR5; no son intercambiables.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">💾</div><div class="tag">Componente 04</div>
+            <h3>Almacenamiento: HDD y SSD</h3>
+            <p>Conserva el sistema operativo, programas y archivos incluso cuando la computadora está apagada.</p>
+            <ul>
+              <li><strong>HDD:</strong> ofrece capacidad para guardar muchos archivos, pero suele ser más lento.</li>
+              <li><strong>SSD SATA:</strong> mejora notablemente la respuesta frente a un disco duro tradicional.</li>
+              <li><strong>SSD NVMe:</strong> utiliza una conexión M.2 compatible y puede ofrecer velocidades superiores.</li>
+              <li><strong>Consejo:</strong> revisa el tipo de conexión que admite la tarjeta madre y conserva copias de seguridad.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">🔌</div><div class="tag">Componente 05</div>
+            <h3>Tarjeta madre y fuente de poder</h3>
+            <p>La tarjeta madre conecta las piezas; la fuente entrega energía a cada componente.</p>
+            <ul>
+              <li><strong>Tarjeta madre:</strong> debe ser compatible con el procesador, la memoria y el almacenamiento.</li>
+              <li><strong>Fuente:</strong> elige una unidad de buena calidad, con potencia suficiente y conectores adecuados.</li>
+              <li><strong>Ampliaciones:</strong> revisa ranuras disponibles, puertos, conectividad y posibilidades de actualización.</li>
+              <li><strong>No te guíes solo por watts:</strong> importa también la calidad y las protecciones eléctricas.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">🌬️</div><div class="tag">Componente 06</div>
+            <h3>Refrigeración y gabinete</h3>
+            <p>Ayudan a mantener temperaturas apropiadas y permiten instalar las piezas de forma ordenada.</p>
+            <ul>
+              <li><strong>Disipador:</strong> debe ser compatible con el procesador y el gabinete.</li>
+              <li><strong>Ventiladores:</strong> un flujo de aire adecuado ayuda a evacuar el calor.</li>
+              <li><strong>Gabinete:</strong> verifica el tamaño de la tarjeta madre, la GPU y el sistema de refrigeración.</li>
+              <li><strong>Mantenimiento:</strong> retirar el polvo con el equipo apagado ayuda a conservar una buena ventilación.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-top:44px">
+          <div class="eyebrow">Orientación rápida</div>
+          <h2>¿Qué características convienen según el uso?</h2>
+          <p>Estas son referencias generales, no requisitos universales. Los programas y juegos concretos pueden necesitar más o menos recursos.</p>
+        </div>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr><th>Uso</th><th>Procesador</th><th>Memoria RAM</th><th>Gráficos</th><th>Almacenamiento</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Estudio y oficina</td><td>Entrada o gama media actual</td><td>8–16 GB</td><td>Integrados suelen bastar</td><td>SSD de capacidad adecuada</td></tr>
+              <tr><td>Uso general</td><td>Entrada o gama media</td><td>8–16 GB</td><td>Integrados suelen bastar</td><td>SSD</td></tr>
+              <tr><td>Videojuegos</td><td>Gama media o superior, según la GPU</td><td>16–32 GB como referencia</td><td>Dedicados según resolución y juegos</td><td>SSD con espacio para juegos</td></tr>
+              <tr><td>Edición y diseño</td><td>Gama media o alta según el programa</td><td>16–32 GB o más según el proyecto</td><td>Según aplicaciones y aceleración requerida</td><td>SSD rápido y espacio suficiente</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-head" style="margin-top:44px">
+          <div class="eyebrow">Decide con información</div>
+          <h2>¿Cuándo conviene actualizar o cambiar una PC?</h2>
+          <p>No es necesario comprar otra computadora solo porque salió un modelo nuevo. Primero identifica qué limita al equipo y si existe una mejora compatible.</p>
+        </div>
+        <div class="grid component-grid">
+          <article class="card">
+            <div class="icon">⬆️</div>
+            <h3>Señales para actualizar</h3>
+            <ul>
+              <li>La memoria RAM se llena con frecuencia al usar tus programas habituales.</li>
+              <li>Un disco duro lento afecta el inicio y la apertura de aplicaciones; un SSD compatible puede ayudar.</li>
+              <li>Te falta espacio para documentos, proyectos o programas.</li>
+              <li>Una aplicación que necesitas pide una mejora concreta de procesador o gráficos.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">🔄</div>
+            <h3>Señales para considerar otro equipo</h3>
+            <ul>
+              <li>El equipo no admite las mejoras necesarias o sus piezas compatibles son difíciles de conseguir.</li>
+              <li>Varios componentes ya no cumplen las necesidades de tus programas.</li>
+              <li>El costo de reparar y actualizar se acerca al de una computadora nueva adecuada.</li>
+              <li>El sistema operativo ya no recibe soporte y el equipo no puede pasar a una alternativa compatible de forma razonable.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="component-note">
+          <strong>Antes de comprar o actualizar:</strong> anota el modelo exacto de tu procesador, tarjeta madre, RAM, almacenamiento y fuente. Compara esos datos con los requisitos oficiales del programa o juego que necesitas. También revisa el soporte del sistema operativo, el estado del equipo y el costo total de la mejora. Si el equipo funciona bien para tus actividades, no hay obligación de reemplazarlo.
+        </div>
+      </div>
+    </section>
+
+    <section id="internet" class="innovation">
+      <div class="wrap feature">
+        <div class="feature-visual" aria-label="Ilustración de Internet">🌍</div>
+        <div>
+          <div class="eyebrow">Conexión global</div>
+          <h2>El poder de Internet</h2>
+          <p class="muted">Internet conecta millones de redes y dispositivos. Gracias a esta infraestructura podemos consultar sitios web, comunicarnos, estudiar y compartir archivos.</p>
+          <p class="muted">Al navegar, conviene verificar las fuentes, utilizar contraseñas seguras y evitar compartir información personal con desconocidos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="innovaciones">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Mirando hacia adelante</div>
+          <h2>Innovaciones que vale la pena conocer</h2>
+          <p>Algunas áreas que continúan evolucionando y que podrían influir en nuestra vida cotidiana.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="icon">🦾</div><h3>Robótica</h3><p>Combina ingeniería y programación para crear máquinas que ayudan en tareas específicas.</p></article>
+          <article class="card"><div class="icon">🥽</div><h3>Realidad virtual</h3><p>Genera entornos digitales inmersivos que pueden utilizarse para aprender, diseñar o entretenerse.</p></article>
+          <article class="card"><div class="icon">🔋</div><h3>Energía y tecnología</h3><p>La innovación busca dispositivos y sistemas más eficientes para aprovechar los recursos energéticos.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="wrap contact-box">
+        <div>
+          <div class="eyebrow">Estamos para leerte</div>
+          <h2>Contacto</h2>
+          <p class="muted">¿Qué tema tecnológico te gustaría conocer? Escribe un comentario en el formulario.</p>
+          <p class="muted"><strong>Nota:</strong> este formulario es una demostración escolar. No envía ni almacena mensajes.</p>
+        </div>
+        <form id="contactForm">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" placeholder="Escribe tu nombre" required>
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" placeholder="tunombre@ejemplo.com" required>
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Escribe tu comentario..." required></textarea>
+          <button class="btn primary" type="submit" style="margin-top:14px">Enviar mensaje</button>
+          <div class="notice" id="notice" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Mundo Tecnológico · Sitio web educativo creado para un proyecto escolar.</div>
+  </footer>
+
+  <script>
+    // Este formulario muestra una confirmación local; no envía datos a un servidor.
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      document.getElementById("notice").textContent =
+        "¡Gracias! Tu mensaje se registró como demostración en esta página.";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
